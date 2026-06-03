@@ -1,0 +1,951 @@
+/* Global CSS Variables */
+:root {
+    --primary: #4f9cff;
+    --secondary: #1e293b;
+    --accent: #22d3ee;
+    --dark: #0b1120;
+    --light: #0f172a;
+    --glass: rgba(255, 255, 255, 0.08);
+    --navy: #0b1c2d;
+    --navy-light: #132f4c;
+}
+
+/* Universal Box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base Body Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617); /* Default dark background */
+    color: #e5e7eb;
+    overflow-x: hidden;
+    padding-top: 85px; /* For fixed navbar */
+}
+
+/* Navbar Theme */
+.eduswap-navbar {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  padding: 12px 0;
+}
+
+.eduswap-navbar .navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: .6px;
+  color: #ffffff !important;
+}
+
+.eduswap-navbar .nav-link {
+  color: #cbd5e1 !important;
+  font-weight: 500;
+  position: relative; /* For gradient underline */
+}
+
+.eduswap-navbar .nav-link.active,
+.eduswap-navbar .nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* Gradient underline animation */
+.eduswap-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s ease;
+}
+.eduswap-navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+
+.eduswap-navbar .dropdown-menu {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.eduswap-navbar .dropdown-item {
+  font-size: 14px;
+}
+
+/* General Navbar (used to override eduswap-navbar in some contexts) */
+.navbar {
+    background: rgba(2, 6, 23, 0.85) !important; /* For index.php hero-section */
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.navbar .nav-link {
+    color: #e5e7eb !important;
+}
+
+.navbar .nav-link:hover {
+    color: #38bdf8 !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Hero Section (Index.php) */
+.hero-section {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: white;
+    padding: 140px 0 120px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+    background-size: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #4f9cff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+
+/* Buttons */
+.btn-glow {
+    background: linear-gradient(45deg, var(--accent), var(--primary));
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow::after { /* Ripple effect */
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 40%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+.btn-glow:hover::after {
+    opacity: 1;
+}
+
+.btn-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    color: white;
+}
+
+.btn-theme {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+.btn-theme:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.btn-outline-theme {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-theme:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Sections */
+.section-title {
+    background: linear-gradient(90deg, #4f9cff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.features-section,
+.how-it-works,
+.teachers-section {
+    padding: 100px 0;
+    background: transparent;
+}
+
+/* Cards (General & Specific) */
+.feature-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.4s ease;
+    height: 100%;
+}
+
+.feature-card h4 {
+    color: #e5e7eb;
+}
+
+.feature-card p {
+    color: #cbd5f5;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+.feature-icon i {
+    transition: transform 0.5s ease;
+}
+.feature-card:hover .feature-icon i {
+    transform: rotate(360deg);
+}
+
+.teacher-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.4s ease;
+    height: 100%;
+}
+
+.teacher-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.teacher-info h5 {
+    color: #e5e7eb;
+}
+
+.teacher-info p,
+.teacher-info span {
+    color: #cbd5f5;
+}
+
+.teacher-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.teacher-info {
+    padding: 1.5rem;
+}
+
+.step-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 2.2rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.12);
+    position: relative;
+}
+
+.step-card h5 {
+    color: #e5e7eb;
+}
+
+.step-card p {
+    color: #cbd5f5;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(34, 211, 238, 0.25);
+}
+
+.course-card { /* General course card styling */
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Stats (General) */
+.stats-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.stats-card { /* General stats card styling, could be duplicated for specific use cases */
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stats-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-links a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* Floating Elements */
+.floating-element {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-1 {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-2 {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.floating-3 {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .feature-card, .teacher-card {
+        margin-bottom: 2rem;
+    }
+}
+
+/* General UI Enhancements */
+.glow-hover {
+    transition: all 0.4s ease;
+}
+.glow-hover:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(102, 126, 234, 0.45);
+}
+
+/* Hero text animation */
+.hero-title {
+    animation: slideFade 1.2s ease forwards;
+}
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated stats */
+.stat-box {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Teacher image zoom */
+.teacher-card img {
+    transition: transform 0.5s ease;
+}
+.teacher-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Feature icon rotate */
+.feature-icon i {
+    transition: transform 0.5s ease;
+}
+.feature-card:hover .feature-icon i {
+    transform: rotate(360deg);
+}
+
+
+/* Form Controls */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Text Gradients */
+.theme-text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Teacher Avatars (general) */
+.teacher-avatar {
+    width: 60px; /* Default size */
+    height: 60px; /* Default size */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+
+
+/* Profile Specific Styles */
+.profile-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 60px 0 40px;
+    margin-bottom: 40px;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.profile-avatar { /* Specific override for profile avatar */
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.stats-badge {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.teacher-bio {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #6c757d;
+}
+
+.action-buttons {
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.teacher-card:hover .action-buttons {
+    opacity: 1;
+}
+
+.popular-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.search-box { /* Overridden general search-box */
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-color: transparent;
+}
+
+
+/* Community Page Specific Styles */
+.community-wrapper{
+  background:#f5f7fb;
+  min-height:100vh;
+}
+
+.community-card{ /* Re-defined */
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+  border:none;
+}
+
+.community-header{
+  font-weight:600;
+}
+
+/* Search input styles for community (overrides general search-box if placed lower)*/
+.search-box{
+  border-radius:30px;
+  padding-left:45px;
+}
+
+.search-icon{
+  position:absolute;
+  top:50%;
+  left:15px;
+  transform:translateY(-50%);
+  color:#6b7280;
+}
+
+.tag{
+  background:#e8edff;
+  color:#1e3a8a;
+  border-radius:20px;
+  padding:4px 12px;
+  font-size:13px;
+  margin-right:6px;
+  margin-top:4px;
+}
+
+.sidebar-card{
+  background:#0b1c2d;
+  color:white;
+  border-radius:14px;
+}
+
+/* Main community page container */
+.community-page{
+  background:#0f172a; /* dark navy */
+  min-height:100vh;
+  padding-top:20px;
+}
+
+.community-card{ /* Duplicated from above, general one is fine, this is more specific */
+  background:#ffffff;
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.08);
+}
+
+/* Create post bar styles */
+.create-post-bar{
+  background:linear-gradient(135deg,var(--navy),var(--navy-light));
+  color:#cbd5e1;
+}
+
+/* Stats card for community (duplicated and specific) */
+.stats-card{
+  background:linear-gradient(135deg,var(--navy),var(--navy-light));
+}
+
+/* Sidebar spacing */
+.community-card h6{
+  font-size:15px;
+}
+
+/* Responsive tweak */
+@media(max-width:992px){
+  .community-page{
+    padding-top:10px;
+  }
+}
+
+/* Create Post Modal Specific Styles */
+.create-post-modal{
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: 16px;
+}
+
+.create-post-modal .form-control{
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+}
+
+.create-post-modal .form-control:focus{
+  box-shadow: none;
+  outline: none;
+}
+
+.post-textarea{
+  resize: none;
+}
+
+/* Modal animation polish */
+.modal-content{
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Course Specific Styles */
+.course-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 80px 0 40px;
+    margin-bottom: 40px;
+}
+
+.lecture-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: none;
+    margin-bottom: 2rem;
+}
+
+.lecture-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.video-container {
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.comment-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.comment-card:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.comment-reply {
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 10px 10px 0;
+}
+
+.like-btn {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.like-btn:hover {
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.like-btn.liked {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--danger);
+}
+
+.notes-section, .questions-section {
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+}
+
+/* Profile Specific styles (from profile.php) */
+.profile-avatar { /* override general teacher-avatar */
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+.teacher-profile-link {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.teacher-profile-link:hover {
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.follow-btn {
+    transition: all 0.3s ease;
+}
+
+.follow-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Community Posts Specific Styles */
+/* POST CARD */
+.post-card{
+  padding:14px;
+}
+
+/* POST TEXT */
+.post-text{
+  font-size:14.5px;
+  line-height:1.5;
+  margin-bottom:10px;
+}
+
+/* POST IMAGE */
+.post-image{
+  width:100%;
+  max-height:260px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-top:6px;
+}
+
+/* TAGS */
+.post-tag{
+  display:inline-block;
+  background:#e8edff;
+  color:#1e3a8a;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  margin-right:6px;
+  margin-top:4px;
+}
+
+/* ACTION BUTTONS */
+.post-actions{
+  display:flex;
+  gap:8px;
+}
+
+/* DARK BG CONTRAST FIX */
+.community-page .community-card{
+  background:#ffffff;
+}
+
+/* Following Page Specific Styles */
+.teacher-item {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.teacher-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
