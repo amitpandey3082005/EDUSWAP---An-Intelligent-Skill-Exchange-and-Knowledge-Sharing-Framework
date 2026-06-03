@@ -62,7 +62,7 @@ The relational database architecture handles data distribution across 12 distinc
 
 ## 👨‍💻 Project Team Contributions
 
-* **Amit Pandey (Team Lead & Backend Developer):** Architected the core system engine using object-oriented PHP-PDO. Handled full relational database configuration, security logic implementation, and Gemini AI chatbot integration. Authored and published the official research paper.
+* **Amit Pandey (Team Lead & Backend Developer):** Architected the core system engine using object-oriented PHP-PDO. Handled full relational database configuration, security logic implementation, and Gemini AI chatbot integration. Authored and published the official research paper at IJRASET.
 * **Alok Kumar Singh (Frontend Developer & Documentation Guide):** Designed responsive structural components across UI layouts. Managed technical coordination for final platform specifications and structured comprehensive guide documentation reports.
 * **Nikhil Singh (Frontend Module Designer & Ground Work):** Engineered specific modular UI features and enhanced usability. Led project layout presentation designs, asset workflows, and critical ground field implementations.
 * **Alok Gupta (Ground Work & Project Documentation):** Orchestrated detailed field operational parameters, authored comprehensive project synopsis files, and refined technical project documentation reports.
