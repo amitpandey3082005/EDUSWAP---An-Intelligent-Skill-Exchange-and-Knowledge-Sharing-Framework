@@ -1,4 +1,4 @@
-# <p align="center"><img src="logo.png" alt="EduSwap Logo" width="120" height="120"><br>EduSwap: Intelligent Skill Exchange & Knowledge Sharing Framework</p>
+# <p align="center"><img src="logo.webp" alt="EduSwap Logo" width="120" height="120"><br>EduSwap: Intelligent Skill Exchange & Knowledge Sharing Framework</p>
 
 EduSwap is a decentralized skill-exchange and community-driven Learning Management System (LMS) designed to transition digital education from passive content consumption to active, real-time social learning. Built using a multi-tier PHP-MySQL architecture, the platform features a futuristic **Glassmorphism UI**, an asynchronous peer-to-peer chat system, and an intelligent AI assistant named **EduBot** powered by the Google Gemini API for 24/7 student doubt resolution.
 
