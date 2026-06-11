@@ -73,4 +73,4 @@ The relational database architecture handles data distribution across 12 distinc
 
 This platform has been peer-reviewed and published in the **International Journal for Research in Applied Science & Engineering Technology (IJRASET)**.
 * **Volume & Issue:** Volume 14, Issue III, March 2026.
-* **DOI Identifier:** [https://doi.org](https://doi.org).
+* **DOI Identifier:** [[https://doi.org](https://doi.org/10.22214/ijraset.2026.78804)](https://doi.org/10.22214/ijraset.2026.78804).
